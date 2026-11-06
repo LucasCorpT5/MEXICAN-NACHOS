@@ -1,0 +1,11 @@
+SHOPIFY011
+Saved: 2026-10-24
+Also restore if user writes SHOOPIFY011
+
+This is the live site snapshot with:
+- iPhone 18 Pro 256GB Borgoña page + listing
+- petsphere.lol checkouts
+- hop /recompensas/go so Shopify sees petsphere.lol, not the clone
+- iPhone 18 Comprar -> ir-al-pago variant 55202387034450 ($1,720)
+
+Restore: copy recompensas/ and roleta/ from this folder over the project root.

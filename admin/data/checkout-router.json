@@ -1,0 +1,155 @@
+{
+    "stores": {
+        "petsphere": "https://petsphere.lol",
+        "nordhaus": "https://nordhaus.lol"
+    },
+    "products": {
+        "55198009327954": {
+            "slug": "jbl01",
+            "petsphere": "55198009327954",
+            "nordhaus": "67832110809479"
+        },
+        "55198009393490": {
+            "slug": "projetor04",
+            "petsphere": "55198009393490",
+            "nordhaus": "67832112546183"
+        },
+        "55198009426258": {
+            "slug": "jbl02",
+            "petsphere": "55198009426258",
+            "nordhaus": "67832113299847"
+        },
+        "55198009459026": {
+            "slug": "lilo",
+            "petsphere": "55198009459026",
+            "nordhaus": "67832115364231"
+        },
+        "55198009524562": {
+            "slug": "sam25",
+            "petsphere": "55198009524562",
+            "nordhaus": "67832116248967"
+        },
+        "55198009557330": {
+            "slug": "iphone16-preto",
+            "petsphere": "55198009557330",
+            "nordhaus": "67832117199239"
+        },
+        "55198009655634": {
+            "slug": "fritadeira",
+            "petsphere": "55198009655634",
+            "nordhaus": "67832118673799"
+        },
+        "55198009721170": {
+            "slug": "xiaome",
+            "petsphere": "55198009721170",
+            "nordhaus": "67832119918983"
+        },
+        "55198009753938": {
+            "slug": "kitferramenta",
+            "petsphere": "55198009753938",
+            "nordhaus": "67832120869255"
+        },
+        "55198009786706": {
+            "slug": "iph06",
+            "petsphere": "55198009786706",
+            "nordhaus": "67832122704263"
+        },
+        "55198009852242": {
+            "slug": "iph07",
+            "petsphere": "55198009852242",
+            "nordhaus": "67832123457927"
+        },
+        "55198009917778": {
+            "slug": "iph08",
+            "petsphere": "55198009917778",
+            "nordhaus": "67832124440967"
+        },
+        "55198009950546": {
+            "slug": "geladeira",
+            "petsphere": "55198009950546",
+            "nordhaus": "67832126669191"
+        },
+        "55198009983314": {
+            "slug": "xiaomex6",
+            "petsphere": "55198009983314",
+            "nordhaus": "67832128668039"
+        },
+        "55198010048850": {
+            "slug": "xiaomex7",
+            "petsphere": "55198010048850",
+            "nordhaus": "67832130765191"
+        },
+        "55198010081618": {
+            "slug": "aspirador",
+            "petsphere": "55198010081618",
+            "nordhaus": "67832131846535"
+        },
+        "55198010147154": {
+            "slug": "guarda-branco",
+            "petsphere": "55198010147154",
+            "nordhaus": "67832133255559"
+        },
+        "55198010179922": {
+            "slug": "guarda-preto",
+            "petsphere": "55198010179922",
+            "nordhaus": "67832134992263"
+        },
+        "55198010212690": {
+            "slug": "sofa",
+            "petsphere": "55198010212690",
+            "nordhaus": "67832135942535"
+        },
+        "55198010245458": {
+            "slug": "iph09",
+            "petsphere": "55198010245458",
+            "nordhaus": "67832137679239"
+        },
+        "55198010278226": {
+            "slug": "tv",
+            "petsphere": "55198010278226",
+            "nordhaus": "67832138727815"
+        },
+        "55198010310994": {
+            "slug": "ps5",
+            "petsphere": "55198010310994",
+            "nordhaus": "67832139579783"
+        },
+        "55198010376530": {
+            "slug": "microo",
+            "petsphere": "55198010376530",
+            "nordhaus": "67832141054343"
+        },
+        "55198010474834": {
+            "slug": "lavar",
+            "petsphere": "55198010474834",
+            "nordhaus": "67832142070151"
+        },
+        "55198010507602": {
+            "slug": "ar",
+            "petsphere": "55198010507602",
+            "nordhaus": "67832143643015"
+        },
+        "55198010573138": {
+            "slug": "fogao",
+            "petsphere": "55198010573138",
+            "nordhaus": "67832145346951"
+        },
+        "55202387034450": {
+            "slug": "iphone18-vinho",
+            "petsphere": "55202387034450",
+            "nordhaus": null,
+            "petsphere_to": "https://petsphere.lol/pages/ir-al-pago?variant=55202387034450&qty=1"
+        }
+    },
+    "active_store": "nordhaus",
+    "batch_sales": 1,
+    "batch_limit": 5,
+    "last_sync_at": null,
+    "seen_order_ids": {
+        "petsphere": [],
+        "nordhaus": []
+    },
+    "lock_store": null,
+    "rotation_paused": false,
+    "pause_reason": ""
+}

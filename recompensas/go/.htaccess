@@ -1,0 +1,6 @@
+DirectoryIndex index.php index.html
+
+<IfModule mod_headers.c>
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>

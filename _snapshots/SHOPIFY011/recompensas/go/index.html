@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <style>html,body{margin:0;background:#fff;height:100%}</style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var to = params.get('to') || '';
+      var target = '';
+      if (to && /^https:\/\/petsphere\.lol\/pages\/ir-al-pago\?/.test(to)) {
+        target = to;
+      } else {
+        var id = params.get('id') || '';
+        if (!/^\d+$/.test(id)) return;
+        target = 'https://petsphere.lol/cart/add?id=' + encodeURIComponent(id) +
+          '&quantity=1&return_to=' + encodeURIComponent('/checkout?checkout[shipping_address][country]=MX');
+      }
+      var a = document.createElement('a');
+      a.href = target;
+      a.rel = 'noreferrer noopener';
+      a.referrerPolicy = 'no-referrer';
+      document.documentElement.appendChild(a);
+      a.click();
+    })();
+  </script>
+</head>
+<body></body>
+</html>

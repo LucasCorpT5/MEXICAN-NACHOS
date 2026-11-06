@@ -1,0 +1,222 @@
+{
+  "updated_at": "2026-11-01",
+  "buttons": [
+    {
+      "slug": "xiaome",
+      "path": "/recompensas/xiaome/",
+      "url": "https://petsphere.lol/cart/55198009721170:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009721170",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "iph06",
+      "path": "/recompensas/iph06/",
+      "url": "https://petsphere.lol/cart/55198009786706:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009786706",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "iph08",
+      "path": "/recompensas/iph08/",
+      "url": "https://petsphere.lol/cart/55198009917778:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009917778",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "iph09",
+      "path": "/recompensas/iph09/",
+      "url": "https://petsphere.lol/cart/55198010245458:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010245458",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "iph07",
+      "path": "/recompensas/iph07/",
+      "url": "https://petsphere.lol/cart/55198009852242:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009852242",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "lavar",
+      "path": "/recompensas/lavar/",
+      "url": "https://petsphere.lol/cart/55198010474834:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010474834",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "microo",
+      "path": "/recompensas/microo/",
+      "url": "https://petsphere.lol/cart/55198010376530:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010376530",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "guarda-preto",
+      "path": "/recompensas/guarda-preto/",
+      "url": "https://petsphere.lol/cart/55198010179922:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010179922",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "geladeira",
+      "path": "/recompensas/geladeira/",
+      "url": "https://petsphere.lol/cart/55198009950546:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009950546",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "xiaomex6",
+      "path": "/recompensas/xiaomex6/",
+      "url": "https://petsphere.lol/cart/55198009983314:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009983314",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "ps5",
+      "path": "/recompensas/ps5/",
+      "url": "https://petsphere.lol/cart/55198010310994:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010310994",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "xiaomex7",
+      "path": "/recompensas/xiaomex7/",
+      "url": "https://petsphere.lol/cart/55198010048850:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010048850",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "iphone18-vinho",
+      "path": "/recompensas/iphone18-vinho/",
+      "url": "https://petsphere.lol/pages/ir-al-pago?variant=55202387034450&qty=1&product=torre-rascador-premium-multinivel-para-gatos",
+      "variant": "55202387034450",
+      "kind": "ir-al-pago",
+      "ok": true
+    },
+    {
+      "slug": "jbl01",
+      "path": "/recompensas/jbl01/",
+      "url": "https://petsphere.lol/cart/55198009327954:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009327954",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "tv",
+      "path": "/recompensas/tv/",
+      "url": "https://petsphere.lol/cart/55198010278226:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010278226",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "sofa",
+      "path": "/recompensas/sofa/",
+      "url": "https://petsphere.lol/cart/55198010212690:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010212690",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "kitferramenta",
+      "path": "/recompensas/kitferramenta/",
+      "url": "https://petsphere.lol/cart/55198009753938:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009753938",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "projetor04",
+      "path": "/recompensas/projetor04/",
+      "url": "https://petsphere.lol/cart/55198009393490:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009393490",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "ar",
+      "path": "/recompensas/ar/",
+      "url": "https://petsphere.lol/cart/55198010507602:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010507602",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "guarda-branco",
+      "path": "/recompensas/guarda-branco/",
+      "url": "https://petsphere.lol/cart/55198010147154:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010147154",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "aspirador",
+      "path": "/recompensas/aspirador/",
+      "url": "https://petsphere.lol/cart/55198010081618:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010081618",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "fogao",
+      "path": "/recompensas/fogao/",
+      "url": "https://petsphere.lol/cart/55198010573138:1?checkout[shipping_address][country]=MX",
+      "variant": "55198010573138",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "sam25",
+      "path": "/recompensas/sam25/",
+      "url": "https://petsphere.lol/cart/55198009524562:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009524562",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "fritadeira",
+      "path": "/recompensas/fritadeira/",
+      "url": "https://petsphere.lol/cart/55198009655634:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009655634",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "jbl02",
+      "path": "/recompensas/jbl02/",
+      "url": "https://petsphere.lol/cart/55198009426258:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009426258",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "lilo",
+      "path": "/recompensas/lilo/",
+      "url": "https://petsphere.lol/cart/55198009459026:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009459026",
+      "kind": "cart",
+      "ok": true
+    },
+    {
+      "slug": "iphone16-preto",
+      "path": "/recompensas/iphone16-preto/",
+      "url": "https://petsphere.lol/cart/55198009557330:1?checkout[shipping_address][country]=MX",
+      "variant": "55198009557330",
+      "kind": "cart",
+      "ok": true
+    }
+  ],
+  "count": 27
+}

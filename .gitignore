@@ -1,0 +1,18 @@
+.DS_Store
+.cursor/
+_diag/
+*.bak
+*.webp.bak
+logo-sm.png
+
+# secrets / runtime
+admin/data/shopify-api.json
+admin/data/pushcut.json
+admin/data/health-monitor.json
+admin/data/*.sqlite
+admin/data/*.sqlite-*
+admin/config.php
+
+recompensas/pago/api/config.php
+recompensas/pago/api/pedidos.jsonl
+recompensas/pago/api/compras.sent

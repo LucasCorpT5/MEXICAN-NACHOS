@@ -1,0 +1,13 @@
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "store.php">
+  Require all denied
+</Files>
+<Files "hops.php">
+  Require all denied
+</Files>
+<Files "auth.php">
+  Require all denied
+</Files>
+Options -Indexes

@@ -1,0 +1,16 @@
+{
+    "petsphere": {
+        "shop": "3i1y7t-ys.myshopify.com",
+        "client_id": "YOUR_CLIENT_ID",
+        "client_secret": "shpss_YOUR_SECRET",
+        "token": "",
+        "token_expires_at": 0
+    },
+    "nordhaus": {
+        "shop": "k5tayq-fq.myshopify.com",
+        "client_id": "YOUR_CLIENT_ID",
+        "client_secret": "shpss_YOUR_SECRET",
+        "token": "",
+        "token_expires_at": 0
+    }
+}

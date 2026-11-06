@@ -1,0 +1,4 @@
+RewriteEngine On
+
+RewriteRule ^recompensas/recompensas/?$ /recompensas/ [R=301,L,QSA]
+RewriteRule ^recompensas/rl-loja/?$ /recompensas/ [R=301,L,QSA]
