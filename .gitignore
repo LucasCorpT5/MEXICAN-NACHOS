@@ -5,6 +5,11 @@ _diag/
 *.webp.bak
 logo-sm.png
 
+# secrets — nunca no Git
+.env
+.env.local
+.env.*.local
+
 # secrets / runtime
 admin/data/shopify-api.json
 admin/data/pushcut.json
@@ -16,3 +21,4 @@ admin/config.php
 recompensas/pago/api/config.php
 recompensas/pago/api/pedidos.jsonl
 recompensas/pago/api/compras.sent
+
