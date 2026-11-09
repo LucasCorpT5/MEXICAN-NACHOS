@@ -19,7 +19,9 @@ function ck_router_defaults() {
   return [
     'active_store' => 'petsphere',
     'batch_sales' => 0,
-    'batch_limit' => 5,
+    'batch_limit' => 10,
+    'petsphere_batch_limit' => 10,
+    'nordhaus_batch_limit' => 4,
     'last_sync_at' => null,
     'seen_order_ids' => [
       'petsphere' => [],
@@ -30,7 +32,71 @@ function ck_router_defaults() {
       'nordhaus' => 'https://nordhaus.lol',
     ],
     'products' => [],
+    'lock_store' => null,
+    'rotation_paused' => false,
+    'pause_reason' => '',
+    'lock_until' => null,
   ];
+}
+
+/** true se a rotação está travada em petsphere (pause, lock_store ou lock_until no futuro). */
+function ck_router_is_locked(array $cfg) {
+  if (!empty($cfg['rotation_paused'])) return true;
+  if (($cfg['lock_store'] ?? null) === 'petsphere') return true;
+  $until = $cfg['lock_until'] ?? null;
+  if ($until === null || $until === '') return false;
+  $ts = strtotime((string) $until);
+  return $ts !== false && time() < $ts;
+}
+
+function ck_router_batch_limit_for(array $cfg, $store) {
+  $store = $store === 'nordhaus' ? 'nordhaus' : 'petsphere';
+  if ($store === 'nordhaus') {
+    return max(1, (int) ($cfg['nordhaus_batch_limit'] ?? $cfg['batch_limit'] ?? 4));
+  }
+  return max(1, (int) ($cfg['petsphere_batch_limit'] ?? $cfg['batch_limit'] ?? 10));
+}
+
+/**
+ * Trava só petsphere.
+ * $mode = 'until_told' → pause permanente até liberar de novo
+ * $mode = 'today' → só até 00:00 America/Bahia (amanhã)
+ */
+function ck_router_lock_petsphere($reason = 'só petsphere — nordhaus fora', $mode = 'until_told') {
+  $cfg = ck_router_load();
+  $cfg['active_store'] = 'petsphere';
+  $cfg['pause_reason'] = (string) $reason;
+  if ($mode === 'today') {
+    $tz = new DateTimeZone('America/Bahia');
+    $until = new DateTime('tomorrow', $tz);
+    $until->setTime(0, 0, 0);
+    $cfg['lock_store'] = null;
+    $cfg['rotation_paused'] = false;
+    $cfg['lock_until'] = $until->format(DateTime::ATOM);
+  } else {
+    $cfg['lock_store'] = 'petsphere';
+    $cfg['rotation_paused'] = true;
+    $cfg['lock_until'] = null;
+  }
+  ck_router_save($cfg);
+  return ck_router_status_from($cfg);
+}
+
+function ck_router_lock_petsphere_today($reason = 'apenas petsphere hoje') {
+  return ck_router_lock_petsphere($reason, 'today');
+}
+
+function ck_router_unlock_rotation($reason = '') {
+  $cfg = ck_router_load();
+  $cfg['lock_store'] = null;
+  $cfg['rotation_paused'] = false;
+  $cfg['lock_until'] = null;
+  $cfg['pause_reason'] = (string) $reason;
+  if (($cfg['active_store'] ?? '') !== 'nordhaus') {
+    $cfg['active_store'] = 'petsphere';
+  }
+  ck_router_save($cfg);
+  return ck_router_status_from($cfg);
 }
 
 function ck_router_load() {
@@ -45,7 +111,9 @@ function ck_router_load() {
   }
   if (!isset($json['active_store'])) $json['active_store'] = 'petsphere';
   if (!isset($json['batch_sales'])) $json['batch_sales'] = 0;
-  if (!isset($json['batch_limit'])) $json['batch_limit'] = 5;
+  if (!isset($json['batch_limit'])) $json['batch_limit'] = 10;
+  if (!isset($json['petsphere_batch_limit'])) $json['petsphere_batch_limit'] = 10;
+  if (!isset($json['nordhaus_batch_limit'])) $json['nordhaus_batch_limit'] = 4;
   if (!isset($json['seen_order_ids']) || !is_array($json['seen_order_ids'])) {
     $json['seen_order_ids'] = ['petsphere' => [], 'nordhaus' => []];
   }
@@ -72,8 +140,8 @@ function ck_router_save(array $cfg) {
 }
 
 function ck_router_pick_store(array &$cfg) {
-  // Pausado / travado (ex.: RFC) → só petsphere
-  if (!empty($cfg['rotation_paused']) || ($cfg['lock_store'] ?? null) === 'petsphere') {
+  // Pausado / travado / lock_until → só petsphere
+  if (ck_router_is_locked($cfg)) {
     $cfg['active_store'] = 'petsphere';
     return 'petsphere';
   }
@@ -219,7 +287,7 @@ function ck_router_sync_sales($force = false) {
   }
 
   $active = ck_router_pick_store($cfg);
-  $limit = max(1, (int) ($cfg['batch_limit'] ?? 5));
+  $limit = ck_router_batch_limit_for($cfg, $active);
   $seen = $cfg['seen_order_ids'][$active] ?? [];
   if (!is_array($seen)) $seen = [];
   $seenMap = array_fill_keys(array_map('strval', $seen), true);
@@ -238,7 +306,7 @@ function ck_router_sync_sales($force = false) {
   $cfg['seen_order_ids'][$active] = $seen;
   $cfg['last_sync_at'] = gmdate('c');
 
-  $paused = !empty($cfg['rotation_paused']) || ($cfg['lock_store'] ?? null) === 'petsphere';
+  $paused = ck_router_is_locked($cfg);
   if ($newCount > 0) {
     $batch = (int) ($cfg['batch_sales'] ?? 0) + $newCount;
     if ($paused) {
@@ -249,6 +317,7 @@ function ck_router_sync_sales($force = false) {
       while ($batch >= $limit) {
         $batch -= $limit;
         $active = $active === 'petsphere' ? 'nordhaus' : 'petsphere';
+        $limit = ck_router_batch_limit_for($cfg, $active);
       }
       $cfg['batch_sales'] = $batch;
       $cfg['active_store'] = $active;
@@ -268,23 +337,35 @@ function ck_router_sync_sales($force = false) {
 
 function ck_router_status_from(array $cfg) {
   $active = ck_router_pick_store($cfg);
-  $limit = max(1, (int) ($cfg['batch_limit'] ?? 5));
+  $limit = ck_router_batch_limit_for($cfg, $active);
   $batch = (int) ($cfg['batch_sales'] ?? 0);
+  $petsphereLimit = ck_router_batch_limit_for($cfg, 'petsphere');
+  $nordhausLimit = ck_router_batch_limit_for($cfg, 'nordhaus');
   $hasToken = [
     'petsphere' => ck_router_store_api_ready('petsphere'),
     'nordhaus' => ck_router_store_api_ready('nordhaus'),
   ];
-  $paused = !empty($cfg['rotation_paused']) || ($cfg['lock_store'] ?? null) === 'petsphere';
+  $paused = ck_router_is_locked($cfg);
+  $lockUntil = $cfg['lock_until'] ?? null;
+  if ($lockUntil !== null && $lockUntil !== '') {
+    $ts = strtotime((string) $lockUntil);
+    if ($ts === false || time() >= $ts) $lockUntil = null;
+  } else {
+    $lockUntil = null;
+  }
   return [
     'active' => $active,
     'active_store' => $active,
     'batch_sales' => $batch,
     'batch_limit' => $limit,
+    'petsphere_batch_limit' => $petsphereLimit,
+    'nordhaus_batch_limit' => $nordhausLimit,
     'remaining' => max(0, $limit - $batch),
     'next_store' => $paused ? 'petsphere' : ($active === 'petsphere' ? 'nordhaus' : 'petsphere'),
     'mode' => $paused ? 'locked_petsphere' : 'api_poll',
     'rotation_paused' => $paused,
     'pause_reason' => (string) ($cfg['pause_reason'] ?? ''),
+    'lock_until' => $lockUntil,
     'api_ready' => $hasToken['petsphere'] && $hasToken['nordhaus'],
     'api_tokens' => $hasToken,
     'last_sync_at' => $cfg['last_sync_at'] ?? null,
