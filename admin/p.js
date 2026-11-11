@@ -5,7 +5,8 @@
   var SID_KEY = "ck_sid";
 
   function keepAttrKey(key) {
-    return /^(utm_|utm$|fbclid|gclid|ttclid|msclkid|wbraid|gbraid|twclid|tt_|wt_|_fbp|_fbc|cwr|cname|placement|adset|adname|ad_id|adid|campaign|campaign_id|adset_id|site|xid)$/i.test(
+    // sem $ final: utm_source / tt_* / wt_* precisam casar por prefixo
+    return /^(utm_|utm$|fbclid|gclid|ttclid|msclkid|wbraid|gbraid|twclid|tt_|wt_|_fbp|_fbc|cwr|cname|placement|adset|adname|ad_id|adid|campaign|campaign_id|adset_id|site|xid)/i.test(
       key
     );
   }

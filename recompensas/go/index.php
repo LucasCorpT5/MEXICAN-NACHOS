@@ -1,8 +1,8 @@
 <?php
 /**
- * Hop limpo → petsphere OU nordhaus (roteador).
+ * Hop limpo → petsphere only.
  * Shopify NÃO recebe mlruleta.com (noreferrer / no-referrer).
- * Sem webhook. Sem return_to pro nosso domínio.
+ * Repassa fbclid/UTMs na URL de destino (atribuição no checkout).
  */
 error_reporting(E_ALL & ~E_DEPRECATED);
 ini_set('display_errors', '0');
@@ -29,15 +29,18 @@ if (preg_match('/mlruleta\.com|mercadolibreru?leta\.com/i', $target)) {
   echo 'Bad target';
   exit;
 }
-// só petsphere / nordhaus
-if (!preg_match('#^https://(petsphere|nordhaus)\.lol/#i', $target)) {
+// só petsphere
+if (!preg_match('#^https://petsphere\.lol/#i', $target)) {
   http_response_code(400);
   echo 'Bad host';
   exit;
 }
 
+// Repassa atribuição (fbclid/utm/…) pro destino Shopify
+$target = ck_router_append_attr($target, $_GET);
+
 $host = preg_replace('#^https?://#', '', $resolved['host']);
-$store = htmlspecialchars($resolved['store'], ENT_QUOTES, 'UTF-8');
+$store = htmlspecialchars('petsphere', ENT_QUOTES, 'UTF-8');
 $targetJs = json_encode($target, JSON_UNESCAPED_SLASHES);
 $resolvedHost = htmlspecialchars($resolved['host'], ENT_QUOTES, 'UTF-8');
 ?><!DOCTYPE html>

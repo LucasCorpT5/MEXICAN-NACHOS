@@ -26,8 +26,10 @@ $checkout = $cart ? '/checkout/' . $cart['id'] : '/recompensas/';
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1271772381007646');
+fbq('init', '1072723912466537');
 fbq('track', 'PageView');
   </script>
+  <script src="/admin/p.js?v=3" defer></script>
 </head>
 <body>
   <header class="bar">
@@ -69,6 +71,5 @@ fbq('track', 'PageView');
       </div>
     <?php endif; ?>
   </main>
-  <script src="/admin/p.js?v=2"></script>
 </body>
 </html>

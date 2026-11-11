@@ -1,8 +1,6 @@
 <?php
 /**
- * Roteador petsphere ↔ nordhaus por lote de vendas.
- * Começa em petsphere. A cada batch_limit vendas da loja ativa, troca.
- *
+ * Checkout → petsphere only (nordhaus desativado).
  * Vendas: o servidor PUXA pedidos paid na Admin API da Shopify (outbound).
  * Sem webhook — a Shopify nunca recebe URL do mlruleta.com.
  */
@@ -72,13 +70,62 @@ function ck_router_save(array $cfg) {
 }
 
 function ck_router_pick_store(array &$cfg) {
-  // Pausado / travado (ex.: RFC) → só petsphere
-  if (!empty($cfg['rotation_paused']) || ($cfg['lock_store'] ?? null) === 'petsphere') {
-    $cfg['active_store'] = 'petsphere';
-    return 'petsphere';
+  // Petsphere only — rotação nordhaus desligada
+  $cfg['active_store'] = 'petsphere';
+  $cfg['lock_store'] = 'petsphere';
+  $cfg['rotation_paused'] = true;
+  return 'petsphere';
+}
+
+/** Chaves de atribuição repassadas no hop → Shopify */
+function ck_router_attr_keys() {
+  return [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm',
+    'fbclid', 'gclid', 'ttclid', 'msclkid', 'wbraid', 'gbraid', 'twclid',
+    'cwr', 'cname', 'placement', 'adset', 'adname', 'ad_id', 'adid',
+    'campaign', 'campaign_id', 'adset_id', 'site', 'xid',
+  ];
+}
+
+/**
+ * Anexa fbclid/UTMs (e afins) na URL de destino Shopify.
+ * Não sobrescreve params que já existem no target.
+ */
+function ck_router_append_attr($url, array $from) {
+  $url = (string) $url;
+  if ($url === '') return $url;
+  $parts = parse_url($url);
+  if ($parts === false || empty($parts['scheme']) || empty($parts['host'])) {
+    return $url;
   }
-  $store = (string) ($cfg['active_store'] ?? 'petsphere');
-  return $store === 'nordhaus' ? 'nordhaus' : 'petsphere';
+  $query = [];
+  if (!empty($parts['query'])) {
+    parse_str($parts['query'], $query);
+  }
+  foreach (ck_router_attr_keys() as $key) {
+    if (!isset($from[$key])) continue;
+    $val = trim((string) $from[$key]);
+    if ($val === '' || preg_match('/^\{\{[^}]+\}\}$/', $val)) continue;
+    if (!isset($query[$key]) || $query[$key] === '') {
+      $query[$key] = $val;
+    }
+  }
+  // também aceita tt_* / wt_* dinâmicos
+  foreach ($from as $key => $val) {
+    $key = (string) $key;
+    if (!preg_match('/^(tt_|wt_)/i', $key)) continue;
+    $val = trim((string) $val);
+    if ($val === '' || preg_match('/^\{\{[^}]+\}\}$/', $val)) continue;
+    if (!isset($query[$key]) || $query[$key] === '') {
+      $query[$key] = $val;
+    }
+  }
+  $built = $parts['scheme'] . '://' . $parts['host'];
+  if (!empty($parts['port'])) $built .= ':' . $parts['port'];
+  $built .= $parts['path'] ?? '';
+  if ($query) $built .= '?' . http_build_query($query);
+  if (!empty($parts['fragment'])) $built .= '#' . $parts['fragment'];
+  return $built;
 }
 
 function ck_router_load_api() {
@@ -238,25 +285,13 @@ function ck_router_sync_sales($force = false) {
   $cfg['seen_order_ids'][$active] = $seen;
   $cfg['last_sync_at'] = gmdate('c');
 
-  $paused = !empty($cfg['rotation_paused']) || ($cfg['lock_store'] ?? null) === 'petsphere';
+  // Petsphere only: conta vendas, nunca troca de loja
   if ($newCount > 0) {
-    $batch = (int) ($cfg['batch_sales'] ?? 0) + $newCount;
-    if ($paused) {
-      // conta vendas mas não troca de loja
-      $cfg['batch_sales'] = $batch;
-      $cfg['active_store'] = 'petsphere';
-    } else {
-      while ($batch >= $limit) {
-        $batch -= $limit;
-        $active = $active === 'petsphere' ? 'nordhaus' : 'petsphere';
-      }
-      $cfg['batch_sales'] = $batch;
-      $cfg['active_store'] = $active;
-    }
+    $cfg['batch_sales'] = (int) ($cfg['batch_sales'] ?? 0) + $newCount;
   }
-  if ($paused) {
-    $cfg['active_store'] = 'petsphere';
-  }
+  $cfg['active_store'] = 'petsphere';
+  $cfg['lock_store'] = 'petsphere';
+  $cfg['rotation_paused'] = true;
 
   ck_router_save($cfg);
   return ck_router_status_from($cfg) + [
@@ -267,25 +302,24 @@ function ck_router_sync_sales($force = false) {
 }
 
 function ck_router_status_from(array $cfg) {
-  $active = ck_router_pick_store($cfg);
+  $active = 'petsphere';
   $limit = max(1, (int) ($cfg['batch_limit'] ?? 5));
   $batch = (int) ($cfg['batch_sales'] ?? 0);
   $hasToken = [
     'petsphere' => ck_router_store_api_ready('petsphere'),
-    'nordhaus' => ck_router_store_api_ready('nordhaus'),
+    'nordhaus' => false,
   ];
-  $paused = !empty($cfg['rotation_paused']) || ($cfg['lock_store'] ?? null) === 'petsphere';
   return [
     'active' => $active,
     'active_store' => $active,
     'batch_sales' => $batch,
     'batch_limit' => $limit,
     'remaining' => max(0, $limit - $batch),
-    'next_store' => $paused ? 'petsphere' : ($active === 'petsphere' ? 'nordhaus' : 'petsphere'),
-    'mode' => $paused ? 'locked_petsphere' : 'api_poll',
-    'rotation_paused' => $paused,
-    'pause_reason' => (string) ($cfg['pause_reason'] ?? ''),
-    'api_ready' => $hasToken['petsphere'] && $hasToken['nordhaus'],
+    'next_store' => 'petsphere',
+    'mode' => 'locked_petsphere',
+    'rotation_paused' => true,
+    'pause_reason' => (string) (($cfg['pause_reason'] ?? '') !== '' ? $cfg['pause_reason'] : 'petsphere only'),
+    'api_ready' => $hasToken['petsphere'],
     'api_tokens' => $hasToken,
     'last_sync_at' => $cfg['last_sync_at'] ?? null,
   ];
@@ -325,16 +359,11 @@ function ck_router_resolve($petsphereVariant, $toUrl = '') {
   }
 
   $row = $products[$id];
-  $store = ck_router_pick_store($cfg);
+  $store = 'petsphere';
+  $host = rtrim($stores['petsphere'] ?? 'https://petsphere.lol', '/');
+  $variant = (string) ($row['petsphere'] ?? $id);
 
-  if ($store === 'nordhaus' && empty($row['nordhaus'])) {
-    $store = 'petsphere';
-  }
-
-  $host = rtrim($stores[$store] ?? $stores['petsphere'], '/');
-  $variant = $store === 'nordhaus' ? (string) $row['nordhaus'] : (string) $row['petsphere'];
-
-  if ($store === 'petsphere' && !empty($row['petsphere_to'])) {
+  if (!empty($row['petsphere_to'])) {
     return [
       'store' => 'petsphere',
       'host' => $host,
@@ -345,7 +374,7 @@ function ck_router_resolve($petsphereVariant, $toUrl = '') {
 
   $add = '/cart/add?id=' . rawurlencode($variant) . '&quantity=1&return_to=' . rawurlencode('/checkout?checkout[shipping_address][country]=MX');
   return [
-    'store' => $store,
+    'store' => 'petsphere',
     'host' => $host,
     'variant' => $variant,
     'target' => $host . '/cart/clear?return_to=' . rawurlencode($add),

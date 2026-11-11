@@ -54,9 +54,9 @@ $report = $authed ? hop_summary() : null;
   <main class="wrap" id="board" data-clean="<?php echo $report['clean'] ? '1' : '0'; ?>">
     <aside class="notice ok" role="status">
       <p class="eyebrow">Aviso</p>
-      <h2>Tracking Meta / WeTracked corrigido</h2>
-      <p>O hop do Comprar cortava <code>fbclid</code>/UTMs e não disparava InitiateCheckout. IC e Purchase no Meta Ads ficavam zerados.</p>
-      <p><strong>Entradas:</strong> todo hit (entrada ads / cloaker / funil) no admin. <strong>IC Meta + UTMify:</strong> atribuição salva no aparelho (fbclid/utm), restaurada na URL, IC com beacon+fetch 2s antes do salto. Se o TWR tirar o fbclid na entrada, o Meta não atribui ao anúncio — ajusta o cloaker pra repassar fbclid/utm.</p>
+      <h2>Tracking + petsphere only</h2>
+      <p>Checkout só <strong>petsphere</strong>. O Comprar dispara <code>InitiateCheckout</code> (fbq + pixel image) e espera ~450ms antes do hop. <code>fbclid</code>/UTMs ficam no aparelho (<code>p.js</code>), voltam pra URL e seguem no destino Shopify.</p>
+      <p><strong>Entradas:</strong> roleta + recompensas via <code>p.js</code>. Se o cloaker tirar o fbclid na entrada, o Meta não atribui ao anúncio.</p>
     </aside>
     <section class="range-bar" id="range-bar">
       <p class="eyebrow">Período</p>

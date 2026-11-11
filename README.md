@@ -31,5 +31,5 @@ Variáveis: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PASS`, `DEPLOY_PATH`, `DEPLOY_
 ## Notas
 
 - Checkout hop: `/recompensas/go` com `noreferrer` (Shopify não vê este domínio).
-- Rotação petsphere ↔ nordhaus por lote de vendas (Admin API poll, sem webhook).
+- Checkout **só petsphere** (nordhaus desligado). Admin API poll de vendas, sem webhook.
 - **Nunca** commitizar `.env`, `shopify-api.json`, `pushcut.json`.

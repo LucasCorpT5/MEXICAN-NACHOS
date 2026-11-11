@@ -141,15 +141,15 @@
             "petsphere_to": "https://petsphere.lol/pages/ir-al-pago?variant=55202387034450&qty=1"
         }
     },
-    "active_store": "nordhaus",
-    "batch_sales": 1,
+    "active_store": "petsphere",
+    "batch_sales": 0,
     "batch_limit": 5,
     "last_sync_at": null,
     "seen_order_ids": {
         "petsphere": [],
         "nordhaus": []
     },
-    "lock_store": null,
-    "rotation_paused": false,
-    "pause_reason": ""
+    "lock_store": "petsphere",
+    "rotation_paused": true,
+    "pause_reason": "petsphere only"
 }
