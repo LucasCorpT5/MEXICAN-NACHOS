@@ -89,9 +89,15 @@ html, body {
 }
 
 .logo {
-    /* width: clamp(8rem, 35%, 14rem); */
-    max-width: 60px;
+    width: clamp(4.5rem, 18vw, 6.5rem);
+    max-width: 104px;
     height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    image-rendering: auto;
+    -webkit-user-drag: none;
 }
 
 /* ===========================

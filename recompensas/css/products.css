@@ -50,7 +50,14 @@ body {
 }
 
 .logo-central img, .logo-right img {
-    height: 4vh; /* Ajuste a altura conforme necessário */
+    height: 36px;
+    width: auto;
+    max-width: min(220px, 58vw);
+    object-fit: contain;
+    object-position: center;
+    display: inline-block;
+    vertical-align: middle;
+    image-rendering: auto;
 }
 
 
