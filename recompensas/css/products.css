@@ -500,14 +500,15 @@ body {
 .discount {
     color: #4caf50;
     font-size: 14px;
-    padding-left: 5px;
+    padding-left: 8px;
     font-family: 'GellixMedium';
 }
 
 .discount2 {
+    margin-left: 6px;
     color: #4caf50;
     font-size: 18px;
-    padding-left: 10px;
+    padding-left: 12px;
     font-family: 'GellixRegular';
 }
 
