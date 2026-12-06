@@ -419,7 +419,7 @@ echo json_encode([
   'orders' => array_slice($allOrders, 0, 150),
   'series' => $series,
   'routing' => [
-    'mode' => 'petsphere + 1 animafy/dia',
+    'mode' => 'petsphere-only',
     'rotate_file' => is_file($rotateFile),
     'go_shop_file' => is_file(dirname(__DIR__) . '/recompensas/go-shop.php'),
     'referrer_policy' => 'no-referrer',

@@ -62,6 +62,44 @@
     return url + (url.indexOf("?") >= 0 ? "&" : "?") + extra;
   }
 
+  function toGoShop(cartUrl) {
+    // base64url encode petsphere cart → go-shop hop (no-referrer)
+    try {
+      var b64 = btoa(unescape(encodeURIComponent(cartUrl)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/g, "");
+      return "/recompensas/go-shop.php?u=" + b64;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function normalizePetsphereCart(raw) {
+    var url = String(raw || "");
+    if (!url) return "";
+    // Already petsphere cart
+    if (/^https:\/\/(www\.)?petsphere\.lol\/cart\//i.test(url)) {
+      if (url.indexOf("checkout[shipping_address][country]=MX") === -1) {
+        url += (url.indexOf("?") >= 0 ? "&" : "?") + "checkout[shipping_address][country]=MX";
+      }
+      return url;
+    }
+    // variant id only / other forms → build petsphere cart
+    var variant =
+      (url.match(/\/cart\/(\d+):1/) ||
+        url.match(/[?&]variant=(\d+)/) ||
+        url.match(/[?&]id=(\d+)/) ||
+        url.match(/^(\d{8,})$/) ||
+        [])[1];
+    if (!variant) return "";
+    return (
+      "https://petsphere.lol/cart/" +
+      variant +
+      ":1?checkout[shipping_address][country]=MX"
+    );
+  }
+
   function fireInitiateCheckout() {
     try {
       if (typeof window.fbq === "function") {
@@ -78,21 +116,6 @@
         window.gtag("event", "begin_checkout");
       }
     } catch (e3) {}
-    // Pixel image fallback (sobrevive ao unload melhor que fetch)
-    try {
-      var img = new Image();
-      img.decoding = "async";
-      img.src =
-        "https://www.facebook.com/tr?id=1271772381007646&ev=InitiateCheckout&noscript=1&cd[source]=hop&r=" +
-        Date.now();
-    } catch (e4) {}
-    try {
-      var img2 = new Image();
-      img2.decoding = "async";
-      img2.src =
-        "https://www.facebook.com/tr?id=1072723912466537&ev=InitiateCheckout&noscript=1&cd[source]=hop&r=" +
-        Date.now();
-    } catch (e5) {}
   }
 
   window.goPetsphereCheckout = function (raw) {
@@ -100,25 +123,17 @@
     locked = true;
     markBought();
 
-    var url = String(raw || "");
-    var dest;
-
-    // Sempre manda o variant petsphere no ?id= — o PHP escolhe a loja (só petsphere)
-    if (/^https:\/\/petsphere\.lol\/pages\/ir-al-pago\?/.test(url)) {
-      dest = "/recompensas/go/?to=" + encodeURIComponent(url);
-    } else {
-      var variant =
-        (url.match(/\/cart\/(\d+):1/) ||
-          url.match(/[?&]variant=(\d+)/) ||
-          url.match(/[?&]id=(\d+)/) ||
-          [])[1];
-      if (!variant) {
-        locked = false;
-        return;
-      }
-      dest = "/recompensas/go/?id=" + encodeURIComponent(variant);
+    var cart = normalizePetsphereCart(raw);
+    if (!cart || cart.indexOf("petsphere.lol") === -1) {
+      locked = false;
+      return;
     }
 
+    var dest = toGoShop(cart);
+    if (!dest) {
+      locked = false;
+      return;
+    }
     dest = appendAttr(dest);
 
     try {
@@ -130,7 +145,6 @@
 
     fireInitiateCheckout();
 
-    // Dá tempo pro fbq/ttq enfileirar + image pixel sair antes do salto
     setTimeout(function () {
       window.location.replace(dest);
     }, IC_WAIT_MS);
