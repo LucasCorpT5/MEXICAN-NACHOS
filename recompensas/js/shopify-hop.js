@@ -3,7 +3,6 @@
   var LOCK_KEY = "ck_buy_once";
   var LOCK_MS = 15000;
   var HOSTS = ["https://petsphere.lol"];
-  var IC_WAIT_MS = 350;
 
   try {
     HOSTS.forEach(function (href) {
@@ -83,15 +82,6 @@
     }
   }
 
-  function fireInitiateCheckout() {
-    try {
-      if (typeof window.fbq === "function") window.fbq("track", "InitiateCheckout");
-    } catch (e) {}
-    try {
-      if (window.ttq && typeof window.ttq.track === "function") window.ttq.track("InitiateCheckout");
-    } catch (e2) {}
-  }
-
   function goUrl(dest) {
     dest = appendAttr(dest);
     try {
@@ -100,10 +90,8 @@
         el.setAttribute("aria-busy", "true");
       });
     } catch (e2) {}
-    fireInitiateCheckout();
-    setTimeout(function () {
-      window.location.replace(dest);
-    }, IC_WAIT_MS);
+    // Sem fbq/ttq conversion — WeTracked captura vendas. Pixel Meta = só visita.
+    window.location.replace(dest);
   }
 
   // Fonte única: checkout-rotate.php (petsphere only + attributes)
@@ -113,7 +101,6 @@
     markBought();
 
     var slug = slugFromPath();
-    // Se raw for um slug direto
     if (raw && /^[a-z0-9-]+$/i.test(String(raw)) && String(raw).indexOf("http") !== 0) {
       slug = String(raw);
     }

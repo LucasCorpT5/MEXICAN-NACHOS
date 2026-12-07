@@ -1,6 +1,8 @@
 /**
- * Meta pixel — captura entrada (PageView) + compra no clique.
- * Visit pixel: 1650591086244302
+ * Meta pixel — SOMENTE visita (PageView).
+ * Pixel: 1650591086244302
+ * NÃO dispara Purchase / InitiateCheckout / ViewContent.
+ * Vendas = WeTracked (fora deste arquivo).
  */
 (function () {
   try {
@@ -13,36 +15,6 @@
   } catch (e0) {}
 
   var VISIT_PIXEL = "1650591086244302";
-
-  var PRICES = {
-    ar: 393.95,
-    aspirador: 326.37,
-    fogao: 344.96,
-    fritadeira: 280.27,
-    geladeira: 578.97,
-    "guarda-branco": 395.37,
-    "guarda-preto": 369.15,
-    iph06: 1008.97,
-    iph07: 337.75,
-    iph08: 465.4,
-    iph09: 1207.33,
-    "iphone16-preto": 886.65,
-    "iphone18-vinho": 1720.0,
-    jbl01: 234.73,
-    jbl02: 310.43,
-    kitferramenta: 289.69,
-    lavar: 403.3,
-    lilo: 1034.96,
-    microo: 352.45,
-    projetor04: 1167.61,
-    ps5: 373.18,
-    sam25: 855.25,
-    sofa: 274.17,
-    tv: 493.28,
-    xiaome: 300.15,
-    xiaomex6: 335.92,
-    xiaomex7: 513.67
-  };
 
   function ensureFbq() {
     if (window.fbq) return;
@@ -69,7 +41,6 @@
     if (metaReady) return;
     metaReady = true;
     ensureFbq();
-    // Pixel de entrada — PageView em toda página do funil
     window.fbq("init", VISIT_PIXEL);
     window.fbq("track", "PageView");
   }
@@ -91,55 +62,6 @@
     }
   } catch (eCss) {}
 
-  var doneAds = false;
-  function bootAds() {
-    if (doneAds) return;
-    doneAds = true;
-    if (!window.gtag) {
-      var g = document.createElement("script");
-      g.async = true;
-      g.src = "https://www.googletagmanager.com/gtag/js?id=AW-17391827656";
-      document.head.appendChild(g);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () {
-        window.dataLayer.push(arguments);
-      };
-      window.gtag("js", new Date());
-      window.gtag("config", "AW-17391827656");
-    }
-  }
-  if ("requestIdleCallback" in window) {
-    requestIdleCallback(bootAds, { timeout: 1800 });
-  } else {
-    setTimeout(bootAds, 1);
-  }
-  window.addEventListener("load", function () {
-    setTimeout(bootAds, 0);
-  });
-
-  window.__metaPurchase = function (slug, extra) {
-    try {
-      bootMeta();
-      slug = String(slug || "");
-      var value = PRICES[slug];
-      if (value == null && extra && extra.value != null) value = Number(extra.value);
-      value = Number(value || 0);
-      var payload = {
-        content_ids: slug ? [slug] : [],
-        content_name: slug || undefined,
-        content_type: "product",
-        value: value,
-        currency: "MXN"
-      };
-      if (typeof window.fbq === "function") {
-        window.fbq("track", "InitiateCheckout", payload);
-        window.fbq("track", "Purchase", payload);
-      }
-      try {
-        window.dispatchEvent(
-          new CustomEvent("ml:purchase", { detail: { slug: slug, value: value, currency: "MXN" } })
-        );
-      } catch (e2) {}
-    } catch (e) {}
-  };
+  // Stub: nunca dispara conversão Meta. WeTracked cuida das vendas.
+  window.__metaPurchase = function () {};
 })();
