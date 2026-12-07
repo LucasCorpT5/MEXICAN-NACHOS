@@ -1010,24 +1010,28 @@ p {
 
 
 
+
 /* PRODUCT-IMAGE-FIX */
 .main-image {
-  width: min(70%, 420px) !important;
+  width: 70% !important;
   max-width: 420px !important;
   height: auto !important;
-  aspect-ratio: 1 / 1;
   object-fit: contain !important;
-  object-position: center;
-  background: #fff;
-  border-radius: 15px;
-  margin: 0 auto !important;
-  display: block !important;
+  background: #fff !important;
+  border-radius: 12px !important;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 .thumbnails img {
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: #fff;
-  height: auto;
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: contain !important;
+  background: #fff !important;
+  border: 1px solid #eee !important;
+  border-radius: 10px !important;
+  padding: 2px;
+  box-sizing: border-box;
 }
 .bracelet-item .product-image {
   height: 150px;
@@ -1044,3 +1048,4 @@ p {
   object-fit: contain !important;
 }
 /* PRODUCT-IMAGE-FIX-END */
+
