@@ -1,25 +1,31 @@
-/* FONTES */
+/* FONTES — woff2 first, font-display swap (mesmo visual, carga rápida) */
 @font-face {
-    font-family: 'GellixBlack';
-    src: url('../fonts/GellixBlack.otf') format('opentype');
+  font-family: 'GellixBlack';
+  src: url('../fonts/GellixBlack.woff2') format('woff2'),
+       url('../fonts/GellixBlack.otf') format('opentype');
+  font-display: swap;
 }
-
 @font-face {
-    font-family: 'GellixRegular';
-    src: url('../fonts/GellixRegular.otf') format('opentype');
+  font-family: 'GellixRegular';
+  src: url('../fonts/GellixRegular.woff2') format('woff2'),
+       url('../fonts/GellixRegular.otf') format('opentype');
+  font-display: swap;
 }
-
 @font-face {
-    font-family: 'GellixMedium';
-    src: url('../fonts/GellixMedium.otf') format('opentype');
+  font-family: 'GellixMedium';
+  src: url('../fonts/GellixMedium.woff2') format('woff2'),
+       url('../fonts/GellixMedium.otf') format('opentype');
+  font-display: swap;
 }
-
 @font-face {
-    font-family: 'GellixBold';
-    src: url('../fonts/GellixBold.otf') format('opentype');
+  font-family: 'GellixBold';
+  src: url('../fonts/GellixBold.woff2') format('woff2'),
+       url('../fonts/GellixBold.otf') format('opentype');
+  font-display: swap;
 }
-
 @font-face {
-    font-family: 'GellixSemiBold';
-    src: url('../fonts/GellixSemiBold.otf') format('opentype');
+  font-family: 'GellixSemiBold';
+  src: url('../fonts/GellixSemiBold.woff2') format('woff2'),
+       url('../fonts/GellixSemiBold.otf') format('opentype');
+  font-display: swap;
 }

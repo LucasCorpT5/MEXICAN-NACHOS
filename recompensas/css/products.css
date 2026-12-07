@@ -50,7 +50,14 @@ body {
 }
 
 .logo-central img, .logo-right img {
-    height: 4vh; /* Ajuste a altura conforme necessário */
+    height: 36px;
+    width: auto;
+    max-width: min(220px, 58vw);
+    object-fit: contain;
+    object-position: center;
+    display: inline-block;
+    vertical-align: middle;
+    image-rendering: auto;
 }
 
 
@@ -500,14 +507,15 @@ body {
 .discount {
     color: #4caf50;
     font-size: 14px;
-    padding-left: 5px;
+    padding-left: 8px;
     font-family: 'GellixMedium';
 }
 
 .discount2 {
+    margin-left: 6px;
     color: #4caf50;
     font-size: 18px;
-    padding-left: 10px;
+    padding-left: 12px;
     font-family: 'GellixRegular';
 }
 
@@ -983,3 +991,61 @@ p {
     text-align: center;
     margin-bottom: -10px;
 }
+
+/* ML-LOGO-FIX */
+.navbar .menu-icon img,
+.navbar img[alt*="Mercado Libre"],
+.logo-central img,
+.logo-right img {
+  height: 38px !important;
+  width: auto !important;
+  max-width: min(200px, 58vw) !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  display: block !important;
+}
+.navbar .menu-icon { flex: 0 0 auto !important; overflow: visible !important; }
+.navbar { overflow: visible !important; }
+/* ML-LOGO-FIX-END */
+
+
+
+
+/* PRODUCT-IMAGE-FIX */
+.main-image {
+  width: 70% !important;
+  max-width: 420px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  background: #fff !important;
+  border-radius: 12px !important;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.thumbnails img {
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: contain !important;
+  background: #fff !important;
+  border: 1px solid #eee !important;
+  border-radius: 10px !important;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.bracelet-item .product-image {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+}
+.bracelet-item .product-image img {
+  max-height: 140px !important;
+  width: auto !important;
+  max-width: 100%;
+  object-fit: contain !important;
+}
+/* PRODUCT-IMAGE-FIX-END */
+

@@ -14,6 +14,10 @@ RewriteRule ^recompensas/rl-loja/?$ /recompensas/ [R=301,L,QSA]
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
 # Cache agressivo de estáticos (2ª visita instantânea)
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -42,3 +46,6 @@ RewriteRule ^recompensas/rl-loja/?$ /recompensas/ [R=301,L,QSA]
 </IfModule>
 
 DirectoryIndex index.php index.html
+
+AddType font/woff2 .woff2
+AddType font/woff .woff

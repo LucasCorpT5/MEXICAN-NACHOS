@@ -50,7 +50,14 @@ body {
 }
 
 .logo-central img, .logo-right img {
-    height: 4vh; /* Ajuste a altura conforme necessário */
+    height: 36px;
+    width: auto;
+    max-width: min(220px, 58vw);
+    object-fit: contain;
+    object-position: center;
+    display: inline-block;
+    vertical-align: middle;
+    image-rendering: auto;
 }
 
 
@@ -490,14 +497,15 @@ body {
 .discount {
     color: #4caf50;
     font-size: 14px;
-    padding-left: 5px;
+    padding-left: 8px;
     font-family: 'GellixMedium';
 }
 
 .discount2 {
+    margin-left: 6px;
     color: #4caf50;
     font-size: 18px;
-    padding-left: 10px;
+    padding-left: 12px;
     font-family: 'GellixRegular';
 }
 

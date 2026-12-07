@@ -1,222 +1,752 @@
 {
-  "updated_at": "2026-11-01",
-  "buttons": [
-    {
-      "slug": "xiaome",
-      "path": "/recompensas/xiaome/",
-      "url": "https://petsphere.lol/cart/55198009721170:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009721170",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "iph06",
-      "path": "/recompensas/iph06/",
-      "url": "https://petsphere.lol/cart/55198009786706:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009786706",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "iph08",
-      "path": "/recompensas/iph08/",
-      "url": "https://petsphere.lol/cart/55198009917778:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009917778",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "iph09",
-      "path": "/recompensas/iph09/",
-      "url": "https://petsphere.lol/cart/55198010245458:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010245458",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "iph07",
-      "path": "/recompensas/iph07/",
-      "url": "https://petsphere.lol/cart/55198009852242:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009852242",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "lavar",
-      "path": "/recompensas/lavar/",
-      "url": "https://petsphere.lol/cart/55198010474834:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010474834",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "microo",
-      "path": "/recompensas/microo/",
-      "url": "https://petsphere.lol/cart/55198010376530:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010376530",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "guarda-preto",
-      "path": "/recompensas/guarda-preto/",
-      "url": "https://petsphere.lol/cart/55198010179922:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010179922",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "geladeira",
-      "path": "/recompensas/geladeira/",
-      "url": "https://petsphere.lol/cart/55198009950546:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009950546",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "xiaomex6",
-      "path": "/recompensas/xiaomex6/",
-      "url": "https://petsphere.lol/cart/55198009983314:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009983314",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "ps5",
-      "path": "/recompensas/ps5/",
-      "url": "https://petsphere.lol/cart/55198010310994:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010310994",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "xiaomex7",
-      "path": "/recompensas/xiaomex7/",
-      "url": "https://petsphere.lol/cart/55198010048850:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010048850",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "iphone18-vinho",
-      "path": "/recompensas/iphone18-vinho/",
-      "url": "https://petsphere.lol/pages/ir-al-pago?variant=55202387034450&qty=1&product=torre-rascador-premium-multinivel-para-gatos",
-      "variant": "55202387034450",
-      "kind": "ir-al-pago",
-      "ok": true
-    },
-    {
-      "slug": "jbl01",
-      "path": "/recompensas/jbl01/",
-      "url": "https://petsphere.lol/cart/55198009327954:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009327954",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "tv",
-      "path": "/recompensas/tv/",
-      "url": "https://petsphere.lol/cart/55198010278226:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010278226",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "sofa",
-      "path": "/recompensas/sofa/",
-      "url": "https://petsphere.lol/cart/55198010212690:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010212690",
-      "kind": "cart",
-      "ok": true
-    },
+  "helsync": {
+    "verification": "helsync-155bb300f99baf49f7d6b22c786819bf"
+  },
+  "store": {
+    "currency": "MXN",
+    "name": "mlruleta.com"
+  },
+  "products": [
     {
       "slug": "kitferramenta",
-      "path": "/recompensas/kitferramenta/",
-      "url": "https://petsphere.lol/cart/55198009753938:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009753938",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "projetor04",
-      "path": "/recompensas/projetor04/",
-      "url": "https://petsphere.lol/cart/55198009393490:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009393490",
-      "kind": "cart",
-      "ok": true
+      "name": "Kit Combinado de 7 Herramientas DEWALT",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/kitferramenta/images/main.jpeg",
+          "alt": "Kit Combinado de 7 Herramientas DEWALT"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "KITFERRAMENTA",
+          "title": "Estándar",
+          "price": "289.69"
+        }
+      ],
+      "old_price": "3,625.60",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 8 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "Kit DEWALT"
     },
     {
       "slug": "ar",
-      "path": "/recompensas/ar/",
-      "url": "https://petsphere.lol/cart/55198010507602:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010507602",
-      "kind": "cart",
-      "ok": true
+      "name": "Aire Acondicionado LG Inverter 12000 BTU 220V Blanco",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/ar/images/ar1.webp",
+          "alt": "Aire Acondicionado LG Inverter 12000 BTU 220V Blanco"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "AR",
+          "title": "Estándar",
+          "price": "393.95"
+        }
+      ],
+      "old_price": "5,174.65",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 9 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "Aire Acondicionado LG"
     },
     {
-      "slug": "guarda-branco",
-      "path": "/recompensas/guarda-branco/",
-      "url": "https://petsphere.lol/cart/55198010147154:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010147154",
-      "kind": "cart",
-      "ok": true
+      "slug": "iph06",
+      "name": "iPhone 15 Pro (256GB) Titanio Blanco",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/iph06/images/iphone_15_pro_max_titanio_branco.jpg",
+          "alt": "iPhone 15 Pro (256GB) Titanio Blanco"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPH06",
+          "title": "Estándar",
+          "price": "1008.97"
+        }
+      ],
+      "old_price": "20,179.39",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 7 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "iPhone 15 Pro Titanio Blanco"
     },
     {
-      "slug": "aspirador",
-      "path": "/recompensas/aspirador/",
-      "url": "https://petsphere.lol/cart/55198010081618:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010081618",
-      "kind": "cart",
-      "ok": true
+      "slug": "iph09",
+      "name": "iPhone 15 Pro (512GB) Titanio",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/iph09/images/iphone_15_pro_titanio.jpg",
+          "alt": "iPhone 15 Pro (512GB) Titanio"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPH09",
+          "title": "Estándar",
+          "price": "1207.33"
+        }
+      ],
+      "old_price": "24,146.55",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 4 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "iPhone 15 Pro Titanio"
     },
     {
-      "slug": "fogao",
-      "path": "/recompensas/fogao/",
-      "url": "https://petsphere.lol/cart/55198010573138:1?checkout[shipping_address][country]=MX",
-      "variant": "55198010573138",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "sam25",
-      "path": "/recompensas/sam25/",
-      "url": "https://petsphere.lol/cart/55198009524562:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009524562",
-      "kind": "cart",
-      "ok": true
-    },
-    {
-      "slug": "fritadeira",
-      "path": "/recompensas/fritadeira/",
-      "url": "https://petsphere.lol/cart/55198009655634:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009655634",
-      "kind": "cart",
-      "ok": true
+      "slug": "jbl01",
+      "name": "JBL Boombox 3 Negra",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/jbl01/images/poco_preto.png",
+          "alt": "JBL Boombox 3 Negra"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "JBL01",
+          "title": "Estándar",
+          "price": "234.73"
+        }
+      ],
+      "old_price": "2,999.90",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 19 unidades",
+      "stock_level": "verde",
+      "tracking_name": "JBL Boombox 3"
     },
     {
       "slug": "jbl02",
-      "path": "/recompensas/jbl02/",
-      "url": "https://petsphere.lol/cart/55198009426258:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009426258",
-      "kind": "cart",
-      "ok": true
+      "name": "JBL Partybox 710 Negra",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/jbl02/images/poco_branco.png",
+          "alt": "JBL Partybox 710 Negra"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "JBL02",
+          "title": "Estándar",
+          "price": "310.43"
+        }
+      ],
+      "old_price": "18,623.10",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 10 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "JBL Partybox 710"
+    },
+    {
+      "slug": "sofa",
+      "name": "Sofá Retráctil Reclinable King House Verona 2.00m Terciopelo Gris con Resortes",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/sofa/images/s1-1.jpg",
+          "alt": "Sofá Retráctil Reclinable King House Verona 2.00m Terciopelo Gris con Resortes"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "SOFA",
+          "title": "Estándar",
+          "price": "274.17"
+        }
+      ],
+      "old_price": "10,315.67",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 18 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Sofá Retráctil"
+    },
+    {
+      "slug": "geladeira",
+      "name": "Refrigerador Brastemp No Frost Inverso 588 Litros Acero Inoxidable 220V",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/geladeira/images/geladeira1.png",
+          "alt": "Refrigerador Brastemp No Frost Inverso 588 Litros Acero Inoxidable 220V"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "GELADEIRA",
+          "title": "Estándar",
+          "price": "578.97"
+        }
+      ],
+      "old_price": "13,796.55",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 18 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Refrigerador Brastemp"
+    },
+    {
+      "slug": "tv",
+      "name": "Samsung Smart TV 55 Pulgadas QLED 4K 2024",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/images/tv1.jpg",
+          "alt": "Samsung Smart TV 55 Pulgadas QLED 4K 2024"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "TV",
+          "title": "Estándar",
+          "price": "493.28"
+        }
+      ],
+      "old_price": "10,349.96",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 12 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Samsung Smart TV 55"
+    },
+    {
+      "slug": "iphone18-vinho",
+      "name": "Apple iPhone 18 Pro 256GB Borgoña",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/iphone18-vinho/images/duo.png",
+          "alt": "Apple iPhone 18 Pro 256GB Borgoña"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPHONE18-VINHO",
+          "title": "Estándar",
+          "price": "1720.00"
+        }
+      ],
+      "old_price": "34,400.00",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 4 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Apple iPhone 18 Pro 256GB Borgoña"
+    },
+    {
+      "slug": "microo",
+      "name": "Microondas Brastemp 38L Acero Inoxidable",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/microo/images/m1-1.jpg",
+          "alt": "Microondas Brastemp 38L Acero Inoxidable"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "MICROO",
+          "title": "Estándar",
+          "price": "352.45"
+        }
+      ],
+      "old_price": "6,065.06",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 4 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Microondas Brastemp"
+    },
+    {
+      "slug": "sam25",
+      "name": "Samsung Galaxy S25 Ultra 5G, 512GB, 12GB, Cámara Cuádruple Titanio Negro",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/sam25/images/s1-1.jpg",
+          "alt": "Samsung Galaxy S25 Ultra 5G, 512GB, 12GB, Cámara Cuádruple Titanio Negro"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "SAM25",
+          "title": "Estándar",
+          "price": "855.25"
+        }
+      ],
+      "old_price": "35,873.10",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 16 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "Samsung Galaxy S25 Ultra"
+    },
+    {
+      "slug": "xiaome",
+      "name": "Xiaomi POCO X5 5G Global Dual SIM 256 GB Azul 8GB RAM",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/xiaome/images/x1-1.jpg",
+          "alt": "Xiaomi POCO X5 5G Global Dual SIM 256 GB Azul 8GB RAM"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "XIAOME",
+          "title": "Estándar",
+          "price": "300.15"
+        }
+      ],
+      "old_price": "5,813.25",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 14 unidades",
+      "stock_level": "verde",
+      "tracking_name": "Xiaomi POCO X5"
+    },
+    {
+      "slug": "lavar",
+      "name": "Lavadora Secadora Samsung Acero Inoxidable 11kg",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/lavar/images/lavar1.jpeg",
+          "alt": "Lavadora Secadora Samsung Acero Inoxidable 11kg"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "LAVAR",
+          "title": "Estándar",
+          "price": "403.30"
+        }
+      ],
+      "old_price": "13,799.96",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 9 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "Lavadora Secadora Samsung"
     },
     {
       "slug": "lilo",
-      "path": "/recompensas/lilo/",
-      "url": "https://petsphere.lol/cart/55198009459026:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009459026",
-      "kind": "cart",
-      "ok": true
+      "name": "iPhone 17 Pro Max 256GB - Naranja Cósmico",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/lilo/images/1-1.jpg",
+          "alt": "iPhone 17 Pro Max 256GB - Naranja Cósmico"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "LILO",
+          "title": "Estándar",
+          "price": "1034.96"
+        }
+      ],
+      "old_price": "20,699.31",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 24 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "iPhone 17 Pro Max"
+    },
+    {
+      "slug": "fritadeira",
+      "name": "Freidora de Aire Eléctrica 3.5L Negro e Inoxidable 127V — Cocción sin aceite",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/fritadeira/images/f1-1.jpg",
+          "alt": "Freidora de Aire Eléctrica 3.5L Negro e Inoxidable 127V — Cocción sin aceite"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "FRITADEIRA",
+          "title": "Estándar",
+          "price": "280.27"
+        }
+      ],
+      "old_price": "1,828.46",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 15 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Freidora de Aire"
+    },
+    {
+      "slug": "iph08",
+      "name": "iPhone 15 Pro Max (512GB) Titanio Negro",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/iph08/images/iphone_15_pro_max_titanio_preto.jpg",
+          "alt": "iPhone 15 Pro Max (512GB) Titanio Negro"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPH08",
+          "title": "Estándar",
+          "price": "465.40"
+        }
+      ],
+      "old_price": "21,386.55",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 8 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "iPhone 15 Pro Max Titanio Negro"
     },
     {
       "slug": "iphone16-preto",
-      "path": "/recompensas/iphone16-preto/",
-      "url": "https://petsphere.lol/cart/55198009557330:1?checkout[shipping_address][country]=MX",
-      "variant": "55198009557330",
-      "kind": "cart",
-      "ok": true
+      "name": "iPhone 16 Pro Max (1 TB) - Titanio Negro",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/iphone16-preto/images/iphon1-1.jpg",
+          "alt": "iPhone 16 Pro Max (1 TB) - Titanio Negro"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPHONE16-PRETO",
+          "title": "Estándar",
+          "price": "886.65"
+        }
+      ],
+      "old_price": "44,487.75",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 8 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "iPhone 16 Pro Max"
+    },
+    {
+      "slug": "aspirador",
+      "name": "Robot Aspirador W90 Barre, Aspira y Trapea 30W Color Negro 110V/220V",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/aspirador/images/as1.jpg",
+          "alt": "Robot Aspirador W90 Barre, Aspira y Trapea 30W Color Negro 110V/220V"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "ASPIRADOR",
+          "title": "Estándar",
+          "price": "326.37"
+        }
+      ],
+      "old_price": "1,204.05",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 18 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Robot Aspirador"
+    },
+    {
+      "slug": "fogao",
+      "name": "Estufa 5 Quemadores Atlas con Cubierta de Vidrio 127V/220V",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/fogao/images/f1-1.jpg",
+          "alt": "Estufa 5 Quemadores Atlas con Cubierta de Vidrio 127V/220V"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "FOGAO",
+          "title": "Estándar",
+          "price": "344.96"
+        }
+      ],
+      "old_price": "7,244.65",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 9 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "Estufa 5 Quemadores"
+    },
+    {
+      "slug": "iph07",
+      "name": "iPhone 15 (256GB) Rosa",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/iph07/images/iphone_15_rosa.jpg",
+          "alt": "iPhone 15 (256GB) Rosa"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPH07",
+          "title": "Estándar",
+          "price": "337.75"
+        }
+      ],
+      "old_price": "20,179.39",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 6 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "iPhone 15 Rosa"
+    },
+    {
+      "slug": "xiaomex6",
+      "name": "Xiaomi Poco X6 Pro 8GB RAM 256GB Color Negro",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/xiaomex6/images/x1-1.jpg",
+          "alt": "Xiaomi Poco X6 Pro 8GB RAM 256GB Color Negro"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "XIAOMEX6",
+          "title": "Estándar",
+          "price": "335.92"
+        }
+      ],
+      "old_price": "12,168.15",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 9 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Xiaomi Poco X6 Pro"
+    },
+    {
+      "slug": "xiaomex7",
+      "name": "Xiaomi Poco X7 Pro 2025 Global 512GB+12GB RAM 5G NFC Sellado",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/xiaomex7/images/x1-1.jpg",
+          "alt": "Xiaomi Poco X7 Pro 2025 Global 512GB+12GB RAM 5G NFC Sellado"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "XIAOMEX7",
+          "title": "Estándar",
+          "price": "513.67"
+        }
+      ],
+      "old_price": "13,796.55",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 12 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Xiaomi Poco X7 Pro"
+    },
+    {
+      "slug": "guarda-branco",
+      "name": "Clóset para Pareja Easy Slim 8 Puertas con Espejo y Patas Color Almendra/Off White",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/guarda-branco/images/g1.jpg",
+          "alt": "Clóset para Pareja Easy Slim 8 Puertas con Espejo y Patas Color Almendra/Off White"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "GUARDA-BRANCO",
+          "title": "Estándar",
+          "price": "395.37"
+        }
+      ],
+      "old_price": "3,619.22",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 16 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Closet Blanco"
+    },
+    {
+      "slug": "guarda-preto",
+      "name": "Clóset para Pareja 8 Puertas Natasha Color Negro Mate",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/guarda-preto/images/g1.jpg",
+          "alt": "Clóset para Pareja 8 Puertas Natasha Color Negro Mate"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "GUARDA-PRETO",
+          "title": "Estándar",
+          "price": "369.15"
+        }
+      ],
+      "old_price": "3,619.05",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 7 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "Closet Negro"
+    },
+    {
+      "slug": "projetor04",
+      "name": "Samsung Galaxy S24 Ultra (Dual eSIM) 5G 256 GB Negro 12 GB RAM",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/projetor04/images/1.jpg",
+          "alt": "Samsung Galaxy S24 Ultra (Dual eSIM) 5G 256 GB Negro 12 GB RAM"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "PROJETOR04",
+          "title": "Estándar",
+          "price": "1167.61"
+        }
+      ],
+      "old_price": "15,173.10",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 10 unidades",
+      "stock_level": "amarelo",
+      "tracking_name": "Samsung Galaxy S24 Ultra"
+    },
+    {
+      "slug": "ps5",
+      "name": "PlayStation 5 Pro SSD 2TB 8K Wi-Fi 7 Edición Digital Blanco + Control DualSense",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/ps5/images/s1-1.jpg",
+          "alt": "PlayStation 5 Pro SSD 2TB 8K Wi-Fi 7 Edición Digital Blanco + Control DualSense"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "PS5",
+          "title": "Estándar",
+          "price": "373.18"
+        }
+      ],
+      "old_price": "22,424.96",
+      "discount": "95% OFF",
+      "stock_text": "Quedan 7 unidades",
+      "stock_level": "vermelho",
+      "tracking_name": "PlayStation 5 PRO"
+    },
+    {
+      "slug": "iph15-azul",
+      "name": "Apple iPhone 15 Pro Max (256 GB) Azul",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/images/iphone_15_azul.jpg",
+          "alt": "iPhone 15 Pro Max Azul"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPH15-AZUL",
+          "title": "Estándar",
+          "price": "465.40"
+        }
+      ],
+      "old_price": "9,308.00",
+      "discount": "95% OFF",
+      "stock_text": "AGOTADO",
+      "stock_level": "vermelho",
+      "tracking_name": "iPhone 15 Pro Max Azul",
+      "agotado": true
+    },
+    {
+      "slug": "iph15-dourado",
+      "name": "Apple iPhone 15 Pro Max (256 GB) Dorado",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/images/dourado.jpg",
+          "alt": "iPhone 15 Pro Max Dorado"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPH15-DOURADO",
+          "title": "Estándar",
+          "price": "465.40"
+        }
+      ],
+      "old_price": "9,308.00",
+      "discount": "95% OFF",
+      "stock_text": "AGOTADO",
+      "stock_level": "vermelho",
+      "tracking_name": "iPhone 15 Pro Max Dorado",
+      "agotado": true
+    },
+    {
+      "slug": "iph15-titanio-azul",
+      "name": "Apple iPhone 15 Pro Max (256 GB) Titanio Azul",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/images/ipad_10.jpg",
+          "alt": "iPhone 15 Pro Max Titanio Azul"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPH15-TIT-AZUL",
+          "title": "Estándar",
+          "price": "465.40"
+        }
+      ],
+      "old_price": "9,308.00",
+      "discount": "95% OFF",
+      "stock_text": "AGOTADO",
+      "stock_level": "vermelho",
+      "tracking_name": "iPhone 15 Pro Max Titanio Azul",
+      "agotado": true
+    },
+    {
+      "slug": "iph15-verde",
+      "name": "iPhone 15 Pro Max (256 GB) Verde",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/images/iphone_15_verde.jpg",
+          "alt": "iPhone 15 Pro Max Verde"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "IPH15-VERDE",
+          "title": "Estándar",
+          "price": "465.40"
+        }
+      ],
+      "old_price": "9,308.00",
+      "discount": "95% OFF",
+      "stock_text": "AGOTADO",
+      "stock_level": "vermelho",
+      "tracking_name": "iPhone 15 Pro Max Verde",
+      "agotado": true
+    },
+    {
+      "slug": "jbl-go4",
+      "name": "JBL GO 4 Negra",
+      "images": [
+        {
+          "url": "https://mlruleta.com/recompensas/images/poco_antigo.webp",
+          "alt": "JBL GO 4 Negra"
+        }
+      ],
+      "options": [],
+      "variants": [
+        {
+          "sku": "JBL-GO4",
+          "title": "Estándar",
+          "price": "199.90"
+        }
+      ],
+      "old_price": "3,998.00",
+      "discount": "95% OFF",
+      "stock_text": "AGOTADO",
+      "stock_level": "vermelho",
+      "tracking_name": "JBL GO 4 Negra",
+      "agotado": true
     }
-  ],
-  "count": 27
+  ]
 }

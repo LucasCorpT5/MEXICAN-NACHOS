@@ -3,7 +3,6 @@
   var LOCK_KEY = "ck_buy_once";
   var LOCK_MS = 15000;
   var HOSTS = ["https://petsphere.lol"];
-  var IC_WAIT_MS = 450;
 
   try {
     HOSTS.forEach(function (href) {
@@ -62,51 +61,52 @@
     return url + (url.indexOf("?") >= 0 ? "&" : "?") + extra;
   }
 
-  function fireInitiateCheckout() {
+  function slugFromPath() {
     try {
-      if (typeof window.fbq === "function") {
-        window.fbq("track", "InitiateCheckout");
-      }
-    } catch (e) {}
-    try {
-      if (window.ttq && typeof window.ttq.track === "function") {
-        window.ttq.track("InitiateCheckout");
-      }
-    } catch (e2) {}
-    try {
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "begin_checkout");
-      }
-    } catch (e3) {}
-    // Pixel image fallback (sobrevive ao unload melhor que fetch)
-    try {
-      var img = new Image();
-      img.decoding = "async";
-      img.src =
-        "https://www.facebook.com/tr?id=1271772381007646&ev=InitiateCheckout&noscript=1&cd[source]=hop&r=" +
-        Date.now();
-    } catch (e4) {}
-    try {
-      var img2 = new Image();
-      img2.decoding = "async";
-      img2.src =
-        "https://www.facebook.com/tr?id=1072723912466537&ev=InitiateCheckout&noscript=1&cd[source]=hop&r=" +
-        Date.now();
-    } catch (e5) {}
+      var m = location.pathname.match(/\/recompensas\/([a-z0-9-]+)\/?/i);
+      return m ? m[1] : "";
+    } catch (e) {
+      return "";
+    }
   }
 
+  function toGoShop(cartUrl) {
+    try {
+      var b64 = btoa(unescape(encodeURIComponent(cartUrl)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/g, "");
+      return "/recompensas/go-shop.php?u=" + b64;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function goUrl(dest) {
+    dest = appendAttr(dest);
+    try {
+      document.querySelectorAll(".pergunta-botao, [onclick*='goPetsphereCheckout']").forEach(function (el) {
+        el.style.pointerEvents = "none";
+        el.setAttribute("aria-busy", "true");
+      });
+    } catch (e2) {}
+    // Sem fbq/ttq conversion — WeTracked captura vendas. Pixel Meta = só visita.
+    window.location.replace(dest);
+  }
+
+  // Fonte única: checkout-rotate.php (petsphere only + attributes)
   window.goPetsphereCheckout = function (raw) {
     if (locked || recentlyBought()) return;
     locked = true;
     markBought();
 
-    var url = String(raw || "");
-    var dest;
+    var slug = slugFromPath();
+    if (raw && /^[a-z0-9-]+$/i.test(String(raw)) && String(raw).indexOf("http") !== 0) {
+      slug = String(raw);
+    }
 
-    // Sempre manda o variant petsphere no ?id= — o PHP escolhe a loja (só petsphere)
-    if (/^https:\/\/petsphere\.lol\/pages\/ir-al-pago\?/.test(url)) {
-      dest = "/recompensas/go/?to=" + encodeURIComponent(url);
-    } else {
+    function fallbackFromRaw() {
+      var url = String(raw || "");
       var variant =
         (url.match(/\/cart\/(\d+):1/) ||
           url.match(/[?&]variant=(\d+)/) ||
@@ -116,23 +116,40 @@
         locked = false;
         return;
       }
-      dest = "/recompensas/go/?id=" + encodeURIComponent(variant);
+      var cart =
+        "https://petsphere.lol/cart/" +
+        variant +
+        ":1?checkout&checkout[shipping_address][country]=MX";
+      var dest = toGoShop(cart);
+      if (!dest) {
+        locked = false;
+        return;
+      }
+      goUrl(dest);
     }
 
-    dest = appendAttr(dest);
+    if (!slug || slug === "recompensas") {
+      fallbackFromRaw();
+      return;
+    }
 
-    try {
-      document.querySelectorAll(".pergunta-botao, [onclick*='goPetsphereCheckout']").forEach(function (el) {
-        el.style.pointerEvents = "none";
-        el.setAttribute("aria-busy", "true");
+    fetch("/recompensas/checkout-rotate.php?slug=" + encodeURIComponent(slug), {
+      cache: "no-store",
+      credentials: "same-origin",
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error("http");
+        return r.json();
+      })
+      .then(function (d) {
+        if (d && d.url) {
+          goUrl(d.url);
+          return;
+        }
+        fallbackFromRaw();
+      })
+      .catch(function () {
+        fallbackFromRaw();
       });
-    } catch (e2) {}
-
-    fireInitiateCheckout();
-
-    // Dá tempo pro fbq/ttq enfileirar + image pixel sair antes do salto
-    setTimeout(function () {
-      window.location.replace(dest);
-    }, IC_WAIT_MS);
   };
 })(window, document);

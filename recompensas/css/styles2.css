@@ -151,3 +151,46 @@ p {
     height: 100%;
     border: none;
 }
+
+/* ML-LOGO-FIX */
+.navbar .menu-icon img,
+.navbar img[alt*="Mercado Libre"],
+.logo-central img,
+.logo-right img {
+  height: 38px !important;
+  width: auto !important;
+  max-width: min(200px, 58vw) !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  display: block !important;
+}
+.navbar .menu-icon { flex: 0 0 auto !important; overflow: visible !important; }
+.navbar { overflow: visible !important; }
+/* ML-LOGO-FIX-END */
+
+/* PROMO-BANNER-FIX */
+.promo-banner {
+  width: 100%;
+  margin-top: -2px;
+  overflow: hidden;
+  background: #000;
+  line-height: 0;
+  aspect-ratio: 1280 / 302;
+}
+.promo-banner picture,
+.promo-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+@media (max-width: 520px) {
+  .promo-banner {
+    aspect-ratio: 1280 / 340; /* slightly taller on phones so text stays readable */
+  }
+  .promo-banner img {
+    object-position: left center; /* keep Spanish headline visible */
+  }
+}
+/* PROMO-BANNER-FIX-END */
