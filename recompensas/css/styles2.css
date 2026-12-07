@@ -151,3 +151,20 @@ p {
     height: 100%;
     border: none;
 }
+
+/* ML-LOGO-FIX */
+.navbar .menu-icon img,
+.navbar img[alt*="Mercado Libre"],
+.logo-central img,
+.logo-right img {
+  height: 38px !important;
+  width: auto !important;
+  max-width: min(200px, 58vw) !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  display: block !important;
+}
+.navbar .menu-icon { flex: 0 0 auto !important; overflow: visible !important; }
+.navbar { overflow: visible !important; }
+/* ML-LOGO-FIX-END */
+
