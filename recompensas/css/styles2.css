@@ -175,7 +175,7 @@ p {
   overflow: hidden;
   background: #000;
   line-height: 0;
-  aspect-ratio: 16 / 5;
+  aspect-ratio: 1280 / 302;
 }
 .promo-banner picture,
 .promo-banner img {
@@ -187,7 +187,7 @@ p {
 }
 @media (max-width: 520px) {
   .promo-banner {
-    aspect-ratio: 16 / 7; /* slightly taller on phones so text stays readable */
+    aspect-ratio: 1280 / 340; /* slightly taller on phones so text stays readable */
   }
   .promo-banner img {
     object-position: left center; /* keep Spanish headline visible */
