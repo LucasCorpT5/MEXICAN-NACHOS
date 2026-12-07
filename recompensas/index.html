@@ -30,7 +30,7 @@
 <link rel="icon" href="images/favicon.png">
 <link rel="shortcut icon" href="images/favicon.png">
 <link rel="stylesheet" href="css/products.css">
-<link rel="stylesheet" href="css/styles2.css">
+<link rel="stylesheet" href="css/styles2.css?v=banner4">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"></noscript>
@@ -57,7 +57,12 @@
     <span class="material-symbols-outlined" style="font-size: 30px; padding-right: 10px; color: black">menu</span>
   </div>
 </nav>
-<img src="images/desconto-banner.jpg" style="width: 100%; margin-top: -2px;" width="1200" height="300" decoding="async" fetchpriority="high">
+<div class="promo-banner" aria-hidden="false">
+  <picture>
+    <source srcset="images/desconto-banner.webp?v=fix4" type="image/webp">
+    <img src="images/desconto-banner.jpg?v=fix4" alt="¡Descuentos relámpago! 95% de descuento" width="1600" height="500" decoding="async" fetchpriority="high">
+  </picture>
+</div>
 
 <div style="width: 90%; margin: 10px auto; border-radius: 8px; background: linear-gradient(to right, #011E51, #a52aad); padding: 10px; color: #fff; font-family: 'GellixMedium'; text-align: center;">
   Oferta Disponible
