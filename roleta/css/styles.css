@@ -90,9 +90,9 @@ html, body {
 
 .logo {
     width: clamp(9.5rem, 42vw, 13.5rem);
-    max-width: 240px;
+    max-width: 260px;
     height: auto;
-    aspect-ratio: 435 / 114;
+    aspect-ratio: 960 / 269;
     object-fit: contain;
     object-position: center;
     display: block;
